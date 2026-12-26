@@ -1,0 +1,94 @@
+{
+  "chrome_executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "steps": [
+    {
+      "step": "1. Open landing page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "2. Register a new user",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "3. Log in",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "4-6. Configure diet, allergies, and budget",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "7. Search restaurants & Andhra Pradesh + Pan-India city filtering",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "8-9. Open restaurant, browse menu, add/clear cart",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "10-12. Genie recommendation & cart add",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "13-15. Multi-turn modify quantity, preview, verify total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "16. Confirm, place order & receive G3 SSE update in chat",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "16b. Shared Group Order link flow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "17. Track order & verify status transition",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "18. Open order history",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "19. Log out",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "step": "20. Tablet (768px) & Mobile (390px) responsive + a11y + image check",
+      "passed": true,
+      "detail": "tablet_overflow=0px, mobile_overflow=0px, has_h1=True, broken_imgs=0"
+    }
+  ],
+  "steps_passed": 14,
+  "steps_total": 14,
+  "console_errors": [],
+  "page_errors": [],
+  "server_5xx": [],
+  "screenshots": [
+    "01_landing.png",
+    "02_register.png",
+    "03_login.png",
+    "04_profile.png",
+    "05_restaurants.png",
+    "06_menu_and_cart.png",
+    "07_chat_and_live_cart.png",
+    "08_order_tracking.png",
+    "09_order_history.png",
+    "10_pan_india_city_selector.png",
+    "11_mobile_390px.png",
+    "12_group_order.png"
+  ]
+}

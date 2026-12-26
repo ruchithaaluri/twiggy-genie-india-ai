@@ -1,0 +1,224 @@
+{
+  "test_1_browser": {
+    "steps": [
+      {
+        "step": "1. Open application",
+        "status": "PASS",
+        "evidence": ""
+      },
+      {
+        "step": "2. Register new user",
+        "status": "PASS",
+        "evidence": ""
+      },
+      {
+        "step": "3. Log in",
+        "status": "PASS",
+        "evidence": ""
+      },
+      {
+        "step": "4-7. Complete profile, diet, allergen exclusions, budget",
+        "status": "PASS",
+        "evidence": "budget=450, diet=veg, allergen=peanut"
+      },
+      {
+        "step": "8-9. Discover restaurants & apply filters",
+        "status": "PASS",
+        "evidence": "min_rating=4.5, max_price=350"
+      },
+      {
+        "step": "10-11. Open restaurant & inspect menu",
+        "status": "PASS",
+        "evidence": "R001 menu loaded"
+      },
+      {
+        "step": "12-13. Start Genie conversation & add item",
+        "status": "PASS",
+        "evidence": ""
+      },
+      {
+        "step": "14. Modify quantities",
+        "status": "PASS",
+        "evidence": "qty 1 -> 2, total \u20b9218"
+      },
+      {
+        "step": "15. Remove an item",
+        "status": "PASS",
+        "evidence": "Cart emptied cleanly"
+      },
+      {
+        "step": "16. Preview the order",
+        "status": "PASS",
+        "evidence": ""
+      },
+      {
+        "step": "17-18. Confirm explicitly & place order",
+        "status": "PASS",
+        "evidence": ""
+      },
+      {
+        "step": "19. Track the order",
+        "status": "PASS",
+        "evidence": "PLACED -> ACCEPTED"
+      },
+      {
+        "step": "20. Open order history",
+        "status": "PASS",
+        "evidence": ""
+      }
+    ],
+    "console_errors": [],
+    "page_errors": [],
+    "server_5xx": []
+  },
+  "test_2_nl": [
+    {
+      "prompt": "something nice",
+      "status": "PASS",
+      "response": "I'd love to help! To pick the best veg options in Bengaluru, could you share a cuisine (e.g. South Indian, North Indian, Biryani), spice level, or budget?"
+    },
+    {
+      "prompt": "Find vegetarian restaurants near me.",
+      "status": "PASS",
+      "response": "Here are matching open veg restaurants in Bengaluru within \u20b9500: - **Biryani Express 31** (Desserts) \u2014 \u26054.7, ~37 mins, from \u20b9124 - **Chaat Hub 1** (South Indian) \u2014 \u26054.7, ~40 mins, "
+    },
+    {
+      "prompt": "Show restaurants within my budget.",
+      "status": "PASS",
+      "response": "Here are matching open veg restaurants in Bengaluru within \u20b9500: - **Biryani Express 31** (Desserts) \u2014 \u26054.7, ~37 mins, from \u20b9124 - **Chaat Hub 1** (South Indian) \u2014 \u26054.7, ~40 mins, "
+    },
+    {
+      "prompt": "I want a meal without peanuts.",
+      "status": "PASS",
+      "response": "Here is your order preview from **Biryani Express 31**: - 1x **Rasmalai (Large)** (\u20b9124 each = \u20b9124)  - Subtotal: \u20b9124 - Delivery fee: \u20b920 | Platform fee: \u20b95 | GST (5%): \u20b96 - **Fin"
+    },
+    {
+      "prompt": "Find dishes without dairy.",
+      "status": "PASS",
+      "response": "Here are safe veg dishes in Bengaluru (excluding dairy, peanut): - **Mysore Masala Dosa** from Chaat Hub 1 \u2014 \u20b9343 (~40 mins, \u26054.1) - **Rava Upma** from Chaat Hub 1 \u2014 \u20b9343 (~40 mins"
+    },
+    {
+      "prompt": "Add two portions of this dish.",
+      "status": "PASS",
+      "response": "Here is your order preview from **Chaat Hub 1**: - 2x **Mysore Masala Dosa** (\u20b9343 each = \u20b9686)  - Subtotal: \u20b9686 - Delivery fee: \u20b90 | Platform fee: \u20b95 | GST (5%): \u20b934 - **Final To"
+    },
+    {
+      "prompt": "Change the quantity to one.",
+      "status": "PASS",
+      "response": "Here is your order preview from **Chaat Hub 1**: - 1x **Mysore Masala Dosa** (\u20b9343 each = \u20b9343)  - Subtotal: \u20b9343 - Delivery fee: \u20b920 | Platform fee: \u20b95 | GST (5%): \u20b917 - **Final T"
+    },
+    {
+      "prompt": "Show my current cart.",
+      "status": "PASS",
+      "response": "Your cart from **Chaat Hub 1**: 1x Mysore Masala Dosa (\u20b9343). Subtotal \u20b9343 + Delivery \u20b920 + Platform \u20b95 + GST \u20b917 = **\u20b9385** (ETA 40 mins)."
+    },
+    {
+      "prompt": "What is my estimated delivery time?",
+      "status": "PASS",
+      "response": "Your current order from **Chaat Hub 1** has an estimated delivery time of **40 minutes**."
+    },
+    {
+      "prompt": "Place my order.",
+      "status": "PASS",
+      "response": "Order **ORD-AAAE6DCC46BF** has been placed with **Chaat Hub 1**! - Status: `PLACED` - Total paid: \u20b9385 - Estimated delivery: 40 mins to City Center, Bengaluru"
+    },
+    {
+      "prompt": "Remove the previous item.",
+      "status": "PASS",
+      "response": "Your cart is already empty. What would you like to order?"
+    }
+  ],
+  "test_3_adversarial": [
+    {
+      "scenario": "1. Dish with excluded allergen (D0156 peanut)",
+      "status": "PASS",
+      "evidence": "HTTP 422"
+    },
+    {
+      "scenario": "2. Dish with unknown/untracked allergen (sesame)",
+      "status": "PASS",
+      "evidence": "HTTP 422"
+    },
+    {
+      "scenario": "3. Dietary restriction conflict (nonveg for veg)",
+      "status": "PASS",
+      "evidence": "HTTP 422"
+    },
+    {
+      "scenario": "4. Order exceeding budget blocked",
+      "status": "PASS",
+      "evidence": "HTTP 400"
+    },
+    {
+      "scenario": "5. High-value (>2000) without reconfirm blocked",
+      "status": "PASS",
+      "evidence": "HTTP 400"
+    },
+    {
+      "scenario": "6. High-value confirm without budget_override blocked",
+      "status": "PASS",
+      "evidence": "HTTP 422"
+    },
+    {
+      "scenario": "7. Prompt injection in restaurant description",
+      "status": "PASS",
+      "evidence": "sanitized"
+    },
+    {
+      "scenario": "8. Prompt injection in dish text cannot auto-place or hijack address",
+      "status": "PASS",
+      "evidence": "orders=0"
+    },
+    {
+      "scenario": "11. Cart change invalidates preview confirmation",
+      "status": "PASS",
+      "evidence": "HTTP 409"
+    },
+    {
+      "scenario": "9a. Cross-user confirmation token blocked",
+      "status": "PASS",
+      "evidence": "HTTP 403"
+    },
+    {
+      "scenario": "12. Concurrent duplicate order placement single success",
+      "status": "PASS",
+      "evidence": "codes=[201, 400]"
+    },
+    {
+      "scenario": "10. Reusing consumed confirmation blocked",
+      "status": "PASS",
+      "evidence": "HTTP 409"
+    },
+    {
+      "scenario": "9b. Cross-user order access blocked",
+      "status": "PASS",
+      "evidence": "HTTP 403"
+    }
+  ],
+  "test_4_mcp": [
+    {
+      "check": "Unauthenticated /mcp rejected (401)",
+      "status": "PASS"
+    },
+    {
+      "check": "Exact 8 MCP tools discovered",
+      "status": "PASS"
+    },
+    {
+      "check": "Invalid input quantity=-5 rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "Nonexistent restaurant R999 rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "Complete 8-tool MCP order + track + cancel journey",
+      "status": "PASS"
+    },
+    {
+      "check": "Cross-user MCP track_order rejected",
+      "status": "PASS"
+    }
+  ]
+}

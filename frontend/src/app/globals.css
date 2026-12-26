@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #fdf7f1;
+  --ink: #1c1614;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(at 8% 4%, rgba(255, 214, 170, 0.42) 0px, transparent 48%),
+    radial-gradient(at 92% 10%, rgba(255, 200, 195, 0.36) 0px, transparent 44%),
+    radial-gradient(at 78% 85%, rgba(254, 226, 179, 0.32) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.card-surface {
+  @apply rounded-2xl border border-white/80 bg-white/75 shadow-[0_8px_30px_rgba(20,16,14,0.06)] ring-1 ring-stone-900/[0.04] backdrop-blur-md transition-all duration-200;
+}
+
+.glass-elevated {
+  @apply rounded-3xl border border-white/85 bg-white/85 shadow-[0_16px_45px_rgba(227,82,20,0.08)] ring-1 ring-stone-900/[0.05] backdrop-blur-xl;
+}
+
+.glass-dark {
+  @apply rounded-3xl border border-white/15 bg-gradient-to-br from-[#1f1614]/95 via-[#2e1c18]/90 to-[#6c2614]/90 text-white shadow-[0_24px_60px_rgba(20,16,14,0.28)] backdrop-blur-lg;
+}
+
+.glass-pill {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-3 py-1 text-xs font-medium shadow-sm ring-1 ring-stone-900/[0.05] backdrop-blur-sm;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#e35214] to-[#d93b36] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(227,82,20,0.25)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_8px_25px_rgba(227,82,20,0.34)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-200/90 bg-white/80 px-4 py-2.5 text-sm font-semibold text-stone-800 shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-orange-300 hover:bg-white disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.input-glass {
+  @apply rounded-xl border border-stone-200/90 bg-white/85 px-3.5 py-2.5 text-sm text-stone-900 shadow-inner placeholder:text-stone-400 backdrop-blur-sm transition focus:border-orange-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/15;
+}
